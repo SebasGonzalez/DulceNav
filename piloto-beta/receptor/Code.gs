@@ -1,5 +1,5 @@
 const FIELDS_ = ['invite_code','event_id','app_version','os','ram_bucket','screen','event_type'];
-const HEADER_ = ['received_at_utc','event_id','app_version','os','ram_bucket','screen','event_type'];
+const HEADER_ = ['received_at_utc','tester_alias','event_id','app_version','os','ram_bucket','screen','event_type'];
 const ALLOWED_ = {
   os: ['windows','android'],
   ram_bucket: ['unknown','under4','4to7','8to15','16plus'],
@@ -20,11 +20,12 @@ function doPost(e) {
       data.invite_code, Utilities.Charset.UTF_8)
       .map(b => (b & 255).toString(16).padStart(2,'0')).join('');
     const invite = 'INVITE_' + digest;
-    if (props.getProperty(invite) !== 'active') return output_({ok:false,error:'unauthorized'});
+    if (!alias_(props.getProperty(invite))) return output_({ok:false,error:'unauthorized'});
     lock = LockService.getScriptLock();
     locked = lock.tryLock(2000);
     if (!locked) return output_({ok:false,error:'busy'});
-    if (props.getProperty(invite) !== 'active') return output_({ok:false,error:'unauthorized'});
+    const alias = alias_(props.getProperty(invite));
+    if (!alias) return output_({ok:false,error:'unauthorized'});
     const id = props.getProperty('DIAGNOSTICS_SHEET_ID');
     if (!id) return output_({ok:false,error:'unavailable'});
     const rateKey = 'RATE_' + digest;
@@ -39,12 +40,12 @@ function doPost(e) {
       return output_({ok:false,error:'unavailable'});
     }
     const last = sheet.getLastRow();
-    if (last > 1 && sheet.getRange(2,2,last-1,1)
+    if (last > 1 && sheet.getRange(2,3,last-1,1)
       .createTextFinder(data.event_id).matchEntireCell(true).matchCase(true).findNext()) {
       return output_({ok:true});
     }
     if (last >= 10001) return output_({ok:false,error:'unavailable'});
-    sheet.appendRow([new Date().toISOString(),data.event_id,data.app_version,data.os,
+    sheet.appendRow([new Date().toISOString(),alias,data.event_id,data.app_version,data.os,
       data.ram_bucket,data.screen,data.event_type]);
     SpreadsheetApp.flush();
     return output_({ok:true});
@@ -53,6 +54,10 @@ function doPost(e) {
   } finally {
     if (locked) lock.releaseLock();
   }
+}
+function alias_(property) {
+  const result = typeof property === 'string' && /^active:(tester_[a-z0-9]{3,12})$/.exec(property);
+  return result ? result[1] : null;
 }
 function parse_(e) {
   const p = e && e.postData;
