@@ -1,0 +1,27 @@
+diff --git a/lib/ui/screens/settings_screen.dart b/lib/ui/screens/settings_screen.dart
+index 2b0dc8f..1fccdb8 100644
+--- a/lib/ui/screens/settings_screen.dart
++++ b/lib/ui/screens/settings_screen.dart
+@@ -27,6 +27,7 @@ import '../../core/services/performance_service.dart';
+ import '../../core/services/hardware_profile_service.dart';
+ import '../../platform/windows/windows_webview.dart';
+ import 'error_report_screen.dart';
++import 'beta_diagnostics_screen.dart';
+ import 'passwords_screen.dart';
+ import 'sync_settings_screen.dart';
+ 
+@@ -83,6 +84,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
+     return Scaffold(
+       backgroundColor: Colors.transparent, // Let gradient show
+       appBar: AppBar(
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.of(context).push<void>(
++              MaterialPageRoute<void>(builder: (_) => const BetaDiagnosticsScreen()),
++            ),
++            child: const Text('Programa beta'),
++          ),
++        ],
+         backgroundColor: const Color(0xFF12121A).withOpacity(0.6),
+         elevation: 0,
+         title: Text(
