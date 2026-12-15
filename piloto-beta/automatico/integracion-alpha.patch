@@ -1,0 +1,99 @@
+diff --git a/lib/core/services/download_manager.dart b/lib/core/services/download_manager.dart
+index ca13c2f..bf82faf 100644
+--- a/lib/core/services/download_manager.dart
++++ b/lib/core/services/download_manager.dart
+@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
+ import 'package:flutter/services.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:path/path.dart' as p;
++import 'beta_automatic_diagnostics.dart';
+ import 'storage_service.dart';
+ 
+ class DownloadItem {
+@@ -322,6 +323,7 @@ class DownloadManager extends ChangeNotifier {
+ 
+       if (item.status == 'Descargando...') {
+         item.status = 'Completado';
++        BetaAutomaticDiagnostics.instance.record(BetaAutomaticOutcome.downloadOk);
+         item.progress = 1.0;
+         item.speed = '0 KB/s';
+         if (Platform.isAndroid) {
+@@ -338,6 +340,7 @@ class DownloadManager extends ChangeNotifier {
+       debugPrint('[DownloadManager] Error en la descarga: $e');
+       if (item.status == 'Descargando...') {
+         item.status = 'Error';
++        BetaAutomaticDiagnostics.instance.record(BetaAutomaticOutcome.downloadError);
+         item.speed = '0 KB/s';
+         if (Platform.isAndroid) {
+           _notifChannel.invokeMethod('showError', {
+diff --git a/lib/main.dart b/lib/main.dart
+index 10dc771..7fba2ad 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -5,6 +5,7 @@
+ // v1.2.0 - Fase 2: registra BlocklistManager, SiteClassifier y AdBlocker
+ // ==============================================================
+ 
++import 'dart:async' show unawaited;
+ import 'dart:io' show Platform;
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+@@ -20,6 +21,7 @@ import 'features/security/blocklist_manager.dart';
+ import 'features/security/cosmetic_blocker.dart';
+ import 'features/security/site_classifier.dart';
+ import 'features/ai/dulcemind_service.dart';
++import 'core/services/beta_automatic_diagnostics.dart';
+ import 'core/services/download_manager.dart';
+ import 'core/services/update_service.dart';
+ import 'core/services/permission_manager.dart';
+@@ -100,4 +102,9 @@ Future<void> main() async {
+       child: const DulceNavApp(),
+     ),
+   );
+-}
++  if (BetaAutomaticDiagnostics.available) {
++    WidgetsBinding.instance.addPostFrameCallback((_) {
++      unawaited(BetaAutomaticDiagnostics.instance.restore());
++    });
++  }
++}
+\ No newline at end of file
+diff --git a/lib/ui/screens/settings_screen.dart b/lib/ui/screens/settings_screen.dart
+index 2b0dc8f..1fccdb8 100644
+--- a/lib/ui/screens/settings_screen.dart
++++ b/lib/ui/screens/settings_screen.dart
+@@ -27,6 +27,7 @@ import '../../core/services/performance_service.dart';
+ import '../../core/services/hardware_profile_service.dart';
+ import '../../platform/windows/windows_webview.dart';
+ import 'error_report_screen.dart';
++import 'beta_diagnostics_screen.dart';
+ import 'passwords_screen.dart';
+ import 'sync_settings_screen.dart';
+ 
+@@ -83,6 +84,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
+     return Scaffold(
+       backgroundColor: Colors.transparent, // Let gradient show
+       appBar: AppBar(
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.of(context).push<void>(
++              MaterialPageRoute<void>(builder: (_) => const BetaDiagnosticsScreen()),
++            ),
++            child: const Text('Programa beta'),
++          ),
++        ],
+         backgroundColor: const Color(0xFF12121A).withOpacity(0.6),
+         elevation: 0,
+         title: Text(
+diff --git a/pubspec.yaml b/pubspec.yaml
+index fa2e4ea..0fba030 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -30,6 +30,7 @@ dependencies:
+ 
+   # ── Almacenamiento Local ──────────────────────────────────
+   shared_preferences: ^2.3.2
++  flutter_secure_storage: 9.2.4
+   win32: ^5.15.0
+   ffi: ^2.1.2
+   # Base de datos local para listas de bloqueo (Fase 2)
