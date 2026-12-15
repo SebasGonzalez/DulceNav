@@ -73,6 +73,12 @@ class BetaAutomaticDiagnostics extends ChangeNotifier {
   void Function()? _cancel;
   bool get enabled => _invite != null;
 
+  int? get consentGeneration => enabled ? _generation : null;
+
+  void recordForConsent(int? consent, BetaAutomaticOutcome outcome) {
+    if (consent != null && consent == consentGeneration) record(outcome);
+  }
+
   static String _ramBucket() {
     try {
       final bytes = SysInfo.getTotalPhysicalMemory();

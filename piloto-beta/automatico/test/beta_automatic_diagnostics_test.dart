@@ -160,4 +160,28 @@ void main() {
     expect(thirdLaunch.enabled, isFalse);
     expect(seen, hasLength(1));
   });
+
+  test('null or expired consent cannot report a download outcome', () async {
+    var calls = 0;
+    final automatic = BetaAutomaticDiagnostics(
+      send: (report, code) {
+        calls++;
+        return (result: Future.value(true), cancel: () {});
+      },
+      makeReport: report,
+    );
+    final beforeConsent = automatic.consentGeneration;
+    automatic.enable(invite());
+    final previous = automatic.consentGeneration;
+    automatic.disable();
+    automatic.enable(invite());
+    automatic.recordForConsent(beforeConsent, BetaAutomaticOutcome.downloadOk);
+    automatic.recordForConsent(previous, BetaAutomaticOutcome.downloadError);
+    expect(calls, 0);
+    automatic.recordForConsent(
+        automatic.consentGeneration, BetaAutomaticOutcome.downloadOk);
+    await Future<void>.delayed(Duration.zero);
+    expect(calls, 1);
+    automatic.disable();
+  });
 }

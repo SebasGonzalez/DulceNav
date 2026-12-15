@@ -158,22 +158,28 @@ class _BetaDiagnosticsScreenState extends State<BetaDiagnosticsScreen> {
             ),
             const SizedBox(height: 12),
             if (BetaAutomaticDiagnostics.available) ...[
-              SwitchListTile(
-                title: const Text('Enviar diagnósticos automáticamente'),
-                subtitle: const Text(
-                  'Solo envía un aviso de arranque y resultados de descargas futuras. '
-                  'No incluye nombres de archivos, enlaces ni actividad de navegación. '
-                  'La invitación se guarda de forma segura. Al apagarlo se borra '
-                  'la cola y se cancela el envío pendiente; no se retira un reporte ya recibido.',
-                ),
-                value: BetaAutomaticDiagnostics.instance.enabled,
-                onChanged: !_savingConsent &&
-                        (BetaAutomaticDiagnostics.instance.enabled ||
-                            BetaDiagnosticsClient.validInvite(
-                                _invite.text.trim().toLowerCase()))
-                    ? _setAutomatic
-                    : null,
+              const Text(
+                'Al unirte aceptás el envío automático de un aviso de arranque '
+                'y de resultados de descargas futuras. No se envían enlaces, '
+                'archivos, historial ni registros de errores completos. '
+                'Podés salir del programa y dejar de enviar en cualquier momento.',
               ),
+              if (BetaAutomaticDiagnostics.instance.enabled)
+                SwitchListTile(
+                  title: const Text('Diagnósticos automáticos activados'),
+                  value: true,
+                  onChanged: _savingConsent ? null : _setAutomatic,
+                )
+              else
+                FilledButton.tonal(
+                  onPressed: !_savingConsent &&
+                          BetaDiagnosticsClient.validInvite(
+                            _invite.text.trim().toLowerCase(),
+                          )
+                      ? () => _setAutomatic(true)
+                      : null,
+                  child: const Text('Aceptar y activar el Programa beta'),
+                ),
               const SizedBox(height: 12),
             ],
             if (_consentError != null) Text(_consentError!),
