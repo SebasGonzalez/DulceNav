@@ -4,12 +4,12 @@ DulceNav es un navegador de **Dulce Universe** para Windows y Android. Está pen
 
 ## Descargas
 
-| Plataforma | Versión anterior disponible | Estado de la nueva Alpha |
+| Plataforma | Versión anterior | Alpha pública |
 | --- | --- | --- |
-| Windows x64 | [DulceNav 1.8.1: instalador y versión portátil](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.1) | En pruebas privadas. No está disponible para descarga pública. |
-| Android | [DulceNav 1.7.0: archivos APK](https://github.com/Dulce-universo/DulceNav/releases/tag/v1.7.0) | En pruebas privadas. No está disponible para descarga pública. |
+| Windows x64 | [DulceNav 1.8.1: instalador y versión portátil](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.1) | [Windows Alpha 6](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.2-alpha.6-windows) |
+| Android | [DulceNav 1.7.0: archivos APK](https://github.com/Dulce-universo/DulceNav/releases/tag/v1.7.0) | [Android Alpha 5](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.2-alpha.5-android) |
 
-Las descargas anteriores no incluyen los cambios de la Alpha. Si Windows bloquea un instalador, no desactives las protecciones del equipo ni ejecutes herramientas para eludirlas. Consulta a quien administra el equipo o abre una consulta en el repositorio.
+Las Alpha son **versiones de prueba**, no reemplazan las descargas anteriores y no incluyen el receptor privado de diagnósticos. El instalador de Windows no tiene firma digital y aún no se ha probado en un equipo limpio. Si Windows lo bloquea, no desactives las protecciones. El APK de Android está firmado y se instala aparte como **DulceNav Beta**; todavía falta verificarlo en un teléfono real.
 
 ## Qué estamos probando
 

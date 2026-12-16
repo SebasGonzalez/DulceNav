@@ -10,7 +10,7 @@
 
 ## Qué falta validar
 
-Las compilaciones de prueba son privadas. Faltan una instalación y actualización en Windows limpio, pruebas del visor y los gestos en Android y comprobaciones del filtro de anuncios en sitios reales. Simular varias pestañas no demuestra la capacidad de un servicio para atender a varias personas.
+Las nuevas compilaciones están publicadas como Alpha; las descargas anteriores siguen disponibles. Los paquetes públicos no incluyen el receptor privado de diagnósticos. Faltan una instalación y actualización en Windows limpio, pruebas del visor y los gestos en Android y comprobaciones del filtro de anuncios en sitios reales. Simular varias pestañas no demuestra la capacidad de un servicio para atender a varias personas.
 
 Para publicar comparativas de rendimiento, mediremos CPU y memoria de todos los procesos con las mismas páginas y configuraciones. Los escenarios de navegación sola, Discord Web y Discord Desktop se medirán por separado. Aún no hay cifras comparativas listas para publicidad.
 
