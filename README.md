@@ -1,21 +1,28 @@
 # DulceNav
 
-Navegador del ecosistema Dulce Universe. El objetivo es que navegar, usar Discord o consultar guÃ­as no le quite al juego mÃ¡s recursos de los necesarios, especialmente en equipos modestos. El ahorro frente a otros navegadores todavÃ­a se estÃ¡ midiendo.
+DulceNav es un navegador de **Dulce Universe** para Windows y Android. Está pensado para consultar guías, navegar y usar Discord cerca del juego, incluso en equipos modestos. Todavía no contamos con mediciones que demuestren un menor consumo frente a otros navegadores.
 
 ## Descargas
 
-| Plataforma | Disponible en GitHub | PrÃ³ximo paso |
-|---|---|---|
-| Windows x64 | [DulceNav 1.8.1: instalador y ZIP portÃ¡til anteriores](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.1) | **El nuevo instalador Alpha aÃºn no estÃ¡ publicado.** Los archivos de 1.8.1 no incluyen los cambios Alpha descritos abajo. |
-| Android | [APK anteriores de DulceNav 1.7.0](https://github.com/Dulce-universo/DulceNav/releases/tag/v1.7.0) | No hay un APK nuevo validado en esta ronda. |
+| Plataforma | Versión anterior disponible | Estado de la nueva Alpha |
+| --- | --- | --- |
+| Windows x64 | [DulceNav 1.8.1: instalador y versión portátil](https://github.com/SebasGonzalez/DulceNav/releases/tag/v1.8.1) | En pruebas privadas. No está disponible para descarga pública. |
+| Android | [DulceNav 1.7.0: archivos APK](https://github.com/Dulce-universo/DulceNav/releases/tag/v1.7.0) | En pruebas privadas. No está disponible para descarga pública. |
 
-Si Windows no permite ejecutar un archivo, consultÃ¡ la polÃ­tica del equipo o al administrador. No deshabilites protecciones para instalar DulceNav.
+Las descargas anteriores no incluyen los cambios de la Alpha. Si Windows bloquea un instalador, no desactives las protecciones del equipo ni ejecutes herramientas para eludirlas. Consulta a quien administra el equipo o abre una consulta en el repositorio.
 
-## Estado de la prÃ³xima Alpha de Windows
+## Qué estamos probando
 
-- **NavegaciÃ³n y Discord:** Inicio envÃ­a una bÃºsqueda o una URL a la pestaÃ±a activa. Discord abre su sitio oficial solo al pulsar el acceso, sin cargar una vista oculta al arrancar. AÃºn no se certifican el inicio de sesiÃ³n, voz ni pantalla compartida.
-- **Modo Juego manual:** limita a 30 FPS el refresco de las vistas web de Windows, no los FPS del juego. Si la hibernaciÃ³n estÃ¡ habilitada, acorta la espera de pestaÃ±as inactivas. Las pestaÃ±as de Discord y las que informan audio o video no se suspenden por esas reglas. No hay una cifra de ahorro comprobada frente a Chrome o Discord Desktop.
-- **Datos y actualizaciones:** lo que el equipo no pueda medir se muestra como no disponible. Ajustes ofrece un enlace manual a GitHub en vez de descargar o ejecutar un instalador por su cuenta. DulceMind queda desactivado hasta que el motor de IA estÃ© integrado y probado.
-- **ValidaciÃ³n:** la ronda local pasÃ³ 15 pruebas automÃ¡ticas, incluida la comunicaciÃ³n simulada con el puente de WebView2. Quedan siete advertencias del asistente de importaciÃ³n. La simulaciÃ³n de 16 contextos de pestaÃ±as no equivale a una prueba de 16 personas conectadas.
+- **Inicio y pestañas:** búsquedas y direcciones desde Inicio, cierre de pestañas y navegación hacia atrás.
+- **Discord en Windows:** el acceso abre Discord Web solo cuando lo usas. Las llamadas y la opción de compartir pantalla todavía requieren pruebas.
+- **Modo Juego en Windows:** reduce el refresco de las vistas web cuando lo activas. No cambia los FPS del juego.
+- **Funciones futuras:** DulceMind no está activo en la Alpha y DulceCloud no está conectado al navegador.
 
-[Plan del instalador Alpha de Windows](docs/INSTALADOR_WINDOWS_ALPHA.md) Â· [ValidaciÃ³n, rendimiento y siguientes pasos](docs/ESTADO_ALPHA.md)
+## Programa de pruebas
+
+Para solicitar acceso, escribe a [sebasgnz@gmail.com](mailto:sebasgnz@gmail.com) o [abre una solicitud en GitHub](https://github.com/SebasGonzalez/DulceNav/issues/new). No publiques tu correo, códigos de invitación ni datos privados en la solicitud.
+
+## Documentación
+
+- [Estado y validación de la Alpha](docs/ESTADO_ALPHA.md)
+- [Instalador Alpha de Windows](docs/INSTALADOR_WINDOWS_ALPHA.md)
